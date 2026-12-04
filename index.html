@@ -3633,6 +3633,105 @@ body.panel-open #bio-editor-icon{visibility:hidden !important;pointer-events:non
   </div>
 </section>
 
+<!-- КАМЕРТОН-ЛАЙТ -->
+<section id="doc-kamerton-lite" class="doc">
+  <div class="doc-container">
+    <h1>Ограничитель Периметра «КАМЕРТОН-ЛАЙТ» <span class="h1-num">// РХБЗ // КОМПАКТНАЯ МОДИФИКАЦИЯ ОП</span></h1>
+
+    <div class="srow">
+      <div class="si"><div class="si-v">10 м</div><div class="si-l">ЭФФ. РАДИУС</div></div>
+      <div class="si"><div class="si-v">1,2 м</div><div class="si-l">ВЫСОТА</div></div>
+      <div class="si"><div class="si-v">2</div><div class="si-l">РЕЖИМА</div></div>
+      <div class="si"><div class="si-v">2</div><div class="si-l">КАБЕЛЯ</div></div>
+    </div>
+
+    <h2>Введение</h2>
+    <div class="box">
+      <p><strong>Ограничитель Периметра «Камертон-Лайт»</strong> — полноценная модификация ОП, выполненная в компактном и лёгком корпусе. Устройство примерно по пояс человеку, устанавливается без фундамента и не требует калибровки грунта: оператор выбирает режим вручную.</p>
+      <p>Принцип камертона сохранён. Вместо настройки под каждый грунт используются две заранее заданные частоты, по одной на тип поверхности.</p>
+    </div>
+
+    <h2>Суть и цель модификации</h2>
+    <div class="box">
+      <p>Основная задача: сделать ОП лёгким, быстрым в установке и доступным для диагностики без терминала. Отказ от ударного механизма и автокалибровки убирает главные источники поломок предыдущих версий.</p>
+    </div>
+
+    <h2>Режимы работы</h2>
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); max-width: 800px; margin: 13px auto;">
+      <div class="card">
+        <div class="card-t">Режим «Сыпучий грунт»</div>
+        <p>Низкая частота. Пластина передаёт вибрацию в песок и гравий, песок на короткое время ведёт себя почти как жидкость, норы осыпаются. Радиус подавления полный: <strong>10 м</strong>.</p>
+        <div class="card-class cl-high">ПОЛНЫЙ РАДИУС</div>
+      </div>
+      <div class="card">
+        <div class="card-t">Режим «Твёрдая поверхность»</div>
+        <p>Высокая частота. Вибрация распространяется по камню, бетону и утрамбованной земле и доходит до нор по стенкам. Эффект слабее, радиус сокращён.</p>
+        <div class="card-class cl-mid">СОКРАЩЁННЫЙ РАДИУС</div>
+      </div>
+    </div>
+    <div class="box">
+      <p>Режим переключается вручную переключателем на корпусе.</p>
+    </div>
+
+    <h2>Принцип работы</h2>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-y">Этап 1: Установка</div>
+        <div class="tl-t">Основание со штырём вбивается в грунт.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-y">Этап 2: Выбор режима</div>
+        <div class="tl-t">Оператор переключает устройство в соответствии с типом поверхности.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-y">Этап 3: Запуск</div>
+        <div class="tl-t">Излучатель выходит на рабочую частоту, пластина начинает вибрировать.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-y">Этап 4: Контроль</div>
+        <div class="tl-t">Устройство гудит ровно. Любое «плавание» или прерывистость звука указывает на неисправность пластины или крепления.</div>
+      </div>
+    </div>
+
+    <h2>Сборка</h2>
+    <div class="box">
+      <ol style="margin-left:25px">
+        <li>Вбить штырь основания в грунт на глубину до уровня крепления.</li>
+        <li>Установить верхний корпус на основание, совместив разъём между блоками.</li>
+        <li>Зафиксировать три крепления.</li>
+        <li>Выбрать режим на переключателе и включить питание.</li>
+      </ol>
+    </div>
+
+    <h2>Диагностика</h2>
+    <div class="box">
+      <p>Крышка открывается тремя болтами. Внутри расположены 2 платы, генератор дисплея и пластина с креплением.</p>
+      <p>Для диагностики достаточно проверить:</p>
+      <ul>
+        <li>разъём между блоками;</li>
+        <li>затяжку штыря;</li>
+        <li>состояние пластины.</li>
+      </ul>
+      <p>Терминал отвечает только за переключение режима и отключение питания по ID-коду Патруля.</p>
+    </div>
+
+    <h2>Кабели</h2>
+    <div class="box box-warn">
+      <p>Кабелей два: <strong>питание</strong> и <strong>сигнальный</strong>. Резервных нет. При обрыве любого из них ОП отключается, а на дисплее появляется сообщение для Патруля.</p>
+    </div>
+
+    <h2>Комплектация</h2>
+    <div class="box">
+      <ul>
+        <li>Основание со штырём и излучателем;</li>
+        <li>Верхний корпус с блоком питания, переключателем и дисплеем;</li>
+        <li>Пластина с креплением;</li>
+        <li>Кабельная проводка (2 кабеля).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ 08 ПРОВЕРКИ ═══ -->
 <section id="doc-inspections" class="doc">
 <h1>Регламент проверок и Санобработки</h1>
@@ -8373,7 +8472,7 @@ body.panel-open #bio-editor-icon{visibility:hidden !important;pointer-events:non
 })();
 </script>
 
-<script id="nav-data" type="application/json">{"documentation":{"label":"ДОКУМЕНТАЦИЯ","color":"#f6c11a","border":"#3a2a08","glow":"#6b4a10","items":[{"id":"history","l":"История Подразделения BIO"},{"id":"charter","l":"Устав РХБИЗ"},{"id":"equipment","l":"Оборудование и Вооружение"},{"id":"vehicles","l":"Техника и Инфраструктура"},{"id":"substances","l":"Реестр Веществ"},{"id":"anomalies","l":"Аномалии Зен"},{"id":"doc_msd8h63h","l":"Новобранцам РХБЗ"},{"id":"doc_msdcajig","l":"Почетные Сотрудники"}]},"sci_works":{"label":"НАУЧНЫЕ РАБОТЫ","color":"#f6c11a","border":"#3a2a08","glow":"#6b4a10","items":[{"id":"virums-vwrmits","l":"Биология Вирмитов"},{"id":"crystals","l":"Реестр Кристаллов"},{"id":"scaner-portable","l":"Портативный сканер СК-П"},{"id":"update-ov","l":"Модернизация УОВ"},{"id":"bizon","l":"Экзоскелет БИЗОН"}]},"events":{"label":"МЕРОПРИЯТИЯ","color":"#f6c11a","border":"#3a2a08","glow":"#6b4a10","items":[{"id":"inspections","l":"Регламент Проверок"},{"id":"first-aid","l":"Первая Помощь (ПМП)"},{"id":"treatment","l":"Протоколы Лечения"},{"id":"diseases","l":"Клинические Патологии"}]},"terminology":{"label":"ТЕРМИНОЛОГИЯ","color":"#f6c11a","border":"#3a2a08","glow":"#6b4a10","items":[{"id":"terms","l":"Терминология"},{"id":"hazards","l":"Классификация Угроз"}]},"regulations":{"label":"РЕГЛАМЕНТЫ","color":"#f6c11a","border":"#3a2a08","glow":"#6b4a10","items":[{"id":"lab-rules","l":"Допуск в Лабораторию"},{"id":"uniform-rules","l":"Регламент Униформы"},{"id":"safety","l":"Техника Безопасности"},{"id":"action-protocols","l":"Регламенты Действий"},{"id":"eng-repairs","l":"Инженерный Регламент"},{"id":"biomed","l":"Медицинский Регламент"},{"id":"doc_msno293i","l":"Приказной лист РХБЗ"}]},"departments":{"label":"ОТДЕЛЕНИЯ И ТЕХНИКА","color":"#f6c11a","border":"#3a2a08","glow":"#6b4a10","items":[{"id":"departments","l":"Отделения"},{"id":"synth-tech","l":"Синтеты и Автоматы"},{"id":"transports","l":"Транспорт Союза"}]},"alliance_charter":{"label":"УСТАВ АЛЬЯНСА","color":"#f6c11a","border":"#3a2a08","glow":"#6b4a10","items":[{"id":"charter-gk","l":"Гражданский Кодекс [ГК]"},{"id":"charter-info","l":"Общая Информация"},{"id":"charter-directives","l":"Директивы Сектора"},{"id":"charter-action-codes","l":"Коды Действия"},{"id":"charter-go","l":"Устав и Коды ГО"},{"id":"charter-go-violations","l":"Таблица Нарушений ГО"}]}}</script>
+<script id="nav-data" type="application/json">{"documentation":{"label":"ДОКУМЕНТАЦИЯ","color":"#f6c11a","border":"#3a2a08","glow":"#6b4a10","items":[{"id":"history","l":"История Подразделения BIO"},{"id":"charter","l":"Устав РХБИЗ"},{"id":"equipment","l":"Оборудование и Вооружение"},{"id":"vehicles","l":"Техника и Инфраструктура"},{"id":"substances","l":"Реестр Веществ"},{"id":"anomalies","l":"Аномалии Зен"},{"id":"doc_msd8h63h","l":"Новобранцам РХБЗ"},{"id":"doc_msdcajig","l":"Почетные Сотрудники"}]},"sci_works":{"label":"НАУЧНЫЕ РАБОТЫ","color":"#f6c11a","border":"#3a2a08","glow":"#6b4a10","items":[{"id":"virums-vwrmits","l":"Биология Вирмитов"},{"id":"crystals","l":"Реестр Кристаллов"},{"id":"scaner-portable","l":"Портативный сканер СК-П"},{"id":"update-ov","l":"Модернизация УОВ"},{"id":"bizon","l":"Экзоскелет БИЗОН"},{"id":"kamerton-lite","l":"Ограничитель «Камертон-Лайт»"}]},"events":{"label":"МЕРОПРИЯТИЯ","color":"#f6c11a","border":"#3a2a08","glow":"#6b4a10","items":[{"id":"inspections","l":"Регламент Проверок"},{"id":"first-aid","l":"Первая Помощь (ПМП)"},{"id":"treatment","l":"Протоколы Лечения"},{"id":"diseases","l":"Клинические Патологии"}]},"terminology":{"label":"ТЕРМИНОЛОГИЯ","color":"#f6c11a","border":"#3a2a08","glow":"#6b4a10","items":[{"id":"terms","l":"Терминология"},{"id":"hazards","l":"Классификация Угроз"}]},"regulations":{"label":"РЕГЛАМЕНТЫ","color":"#f6c11a","border":"#3a2a08","glow":"#6b4a10","items":[{"id":"lab-rules","l":"Допуск в Лабораторию"},{"id":"uniform-rules","l":"Регламент Униформы"},{"id":"safety","l":"Техника Безопасности"},{"id":"action-protocols","l":"Регламенты Действий"},{"id":"eng-repairs","l":"Инженерный Регламент"},{"id":"biomed","l":"Медицинский Регламент"},{"id":"doc_msno293i","l":"Приказной лист РХБЗ"}]},"departments":{"label":"ОТДЕЛЕНИЯ И ТЕХНИКА","color":"#f6c11a","border":"#3a2a08","glow":"#6b4a10","items":[{"id":"departments","l":"Отделения"},{"id":"synth-tech","l":"Синтеты и Автоматы"},{"id":"transports","l":"Транспорт Союза"}]},"alliance_charter":{"label":"УСТАВ АЛЬЯНСА","color":"#f6c11a","border":"#3a2a08","glow":"#6b4a10","items":[{"id":"charter-gk","l":"Гражданский Кодекс [ГК]"},{"id":"charter-info","l":"Общая Информация"},{"id":"charter-directives","l":"Директивы Сектора"},{"id":"charter-action-codes","l":"Коды Действия"},{"id":"charter-go","l":"Устав и Коды ГО"},{"id":"charter-go-violations","l":"Таблица Нарушений ГО"}]}}</script>
 <script>
 (function(){
 const c=document.getElementById('nc');
