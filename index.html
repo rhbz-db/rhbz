@@ -735,7 +735,6 @@ footer{border-top:1px solid var(--border);background:#010308;display:grid;grid-t
   <div id="auth">
     <div class="auth-container">
       <p style="margin-bottom: 15px; font-family: var(--f2); font-size: 11px; letter-spacing: 2px; color: var(--accent)">РХБИЗ // ПОДРАЗДЕЛЕНИЕ BIO // СЕКТОР-8</p>
-      <input type="text" id="auth-callsign" class="auth-input" placeholder="ВВЕДИТЕ ПОЗЫВНОЙ..." maxlength="20" autofocus onkeydown="if(event.key==='Enter')submitAuth()">
       <style>
   @keyframes authHop{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
   .auth-btn:disabled{cursor:wait;opacity:.85}
@@ -744,7 +743,7 @@ footer{border-top:1px solid var(--border);background:#010308;display:grid;grid-t
   .auth-dot:nth-child(3){animation-delay:.4s}
   #auth-submit #auth-wait .auth-dot{animation-duration:1.2s !important;animation-iteration-count:infinite !important}
 </style>
-      <button class="auth-btn" id="auth-submit" onclick="submitAuth()" disabled aria-busy="true" aria-label="Синхронизация позывного"><span id="auth-wait"><span class="auth-dot">.</span> <span class="auth-dot">.</span> <span class="auth-dot">.</span></span></button>
+      <button class="auth-btn" id="auth-submit" onclick="submitAuth()">ВОЙТИ</button>
     </div>
   </div>
 
@@ -766,7 +765,7 @@ footer{border-top:1px solid var(--border);background:#010308;display:grid;grid-t
     </defs>
   </svg>
   
-  <!-- Контент загрузки (скрыт до ввода позывного) -->
+  <!-- Контент загрузки (показывается после входа) -->
   <div id="boot-core" style="display: none">
     <div class="b-ring-wrap">
       <div class="b-ring"></div><div class="b-ring"></div><div class="b-ring"></div><div class="b-ring"></div>
@@ -7819,15 +7818,6 @@ mobFixContent();
 window.addEventListener('load', mobFixContent);
 mobMQ.addEventListener('change', mobFixContent);
 document.getElementById('cat-nav')?.addEventListener('click', () => setTimeout(mobFixContent, 0));
-// кнопка входа откроется, когда позывной синхронизирован (событие шлёт bio_auth_patch.js)
-document.addEventListener('rhbz:synced', () => {
-  const b = document.getElementById('auth-submit');
-  if (!b) return;
-  b.disabled = false;
-  b.setAttribute('aria-busy', 'false');
-  b.setAttribute('aria-label', 'Подключиться');
-  b.textContent = 'ПОДКЛЮЧИТЬСЯ';
-});
 document.addEventListener('DOMContentLoaded', () => {
   const list = document.getElementById('sb-list');
   if (list) list.addEventListener('click', closeSidebar); // выбрали страницу — закрыть drawer
@@ -8199,12 +8189,8 @@ document.getElementById('online-users-list').textContent = 'Нет связи...
 
 // Авторизация, генерация автотокена безопасности и запуск аудио-контекста
 function submitAuth() {
-const input = document.getElementById('auth-callsign');
-const callsign = input.value.trim() || "РЕКРУТ-BIO";
+const callsign = (window.__RHBZ_USER__ && window.__RHBZ_USER__.callsign) || localStorage.getItem('saved_callsign') || "ГОСТЬ";
 const formattedCallsign = callsign.toUpperCase();
-
-// Сохраняем позывной в локальное хранилище браузера для автозаполнения
-localStorage.setItem('saved_callsign', callsign);
 
 // Инициализация онлайна
 updateOnlineUsers(callsign);
@@ -8245,16 +8231,6 @@ window.speechSynthesis.resume();
 setTimeout(bootStep, 450);
 }
 
-// Автозаполнение позывного при загрузке страницы
-document.addEventListener('DOMContentLoaded', () => {
-const saved = localStorage.getItem('saved_callsign');
-if (saved) {
-const input = document.getElementById('auth-callsign');
-if (input) {
-input.value = saved;
-}
-}
-});
 // =================================================================
   // ИНТЕРФЕЙС ПЕЙДЖЕРА И ИСПРАВЛЕНИЕ ПЕРЕНОСА ПОЗЫВНЫХ
   // =================================================================
